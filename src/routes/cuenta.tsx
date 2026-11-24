@@ -8,6 +8,7 @@ import { LOCAL_CATALOG } from "@/lib/local-catalog";
 import { getLocalData, localFileUrl, saveLocalData } from "@/lib/local-db";
 import { api, CLOUDFLARE_API, cloudUpload } from "@/lib/cloudflare";
 import { subirImagen } from "@/lib/queries";
+import { EliminarCuenta } from "@/components/uniko/EliminarCuenta";
 
 export const Route = createFileRoute("/cuenta")({
   head: () => ({
@@ -324,6 +325,8 @@ function Cuenta() {
       >
         <LogOut className="h-4 w-4" /> Cerrar sesión
       </button>
+
+      <EliminarCuenta />
     </div>
   );
 }

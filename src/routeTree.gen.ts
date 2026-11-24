@@ -18,6 +18,7 @@ import { Route as CarritoRouteImport } from './routes/carrito'
 import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CuentaRouteImport } from './routes/cuenta'
+import { Route as EliminarCuentaRouteImport } from './routes/eliminar-cuenta'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as MensajesRouteImport } from './routes/mensajes'
 import { Route as OfertasRouteImport } from './routes/ofertas'
@@ -90,6 +91,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const CuentaRoute = CuentaRouteImport.update({
   id: '/cuenta',
   path: '/cuenta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EliminarCuentaRoute = EliminarCuentaRouteImport.update({
+  id: '/eliminar-cuenta',
+  path: '/eliminar-cuenta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavoritosRoute = FavoritosRouteImport.update({
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/categorias': typeof CategoriasRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/cuenta': typeof CuentaRoute
+  '/eliminar-cuenta': typeof EliminarCuentaRoute
   '/favoritos': typeof FavoritosRoute
   '/mensajes': typeof MensajesRoute
   '/ofertas': typeof OfertasRoute
@@ -282,6 +289,7 @@ export interface FileRoutesByTo {
   '/categorias': typeof CategoriasRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/cuenta': typeof CuentaRoute
+  '/eliminar-cuenta': typeof EliminarCuentaRoute
   '/favoritos': typeof FavoritosRoute
   '/mensajes': typeof MensajesRoute
   '/ofertas': typeof OfertasRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/categorias': typeof CategoriasRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/cuenta': typeof CuentaRoute
+  '/eliminar-cuenta': typeof EliminarCuentaRoute
   '/favoritos': typeof FavoritosRoute
   '/mensajes': typeof MensajesRoute
   '/ofertas': typeof OfertasRoute
@@ -363,6 +372,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/checkout'
     | '/cuenta'
+    | '/eliminar-cuenta'
     | '/favoritos'
     | '/mensajes'
     | '/ofertas'
@@ -402,6 +412,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/checkout'
     | '/cuenta'
+    | '/eliminar-cuenta'
     | '/favoritos'
     | '/mensajes'
     | '/ofertas'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/checkout'
     | '/cuenta'
+    | '/eliminar-cuenta'
     | '/favoritos'
     | '/mensajes'
     | '/ofertas'
@@ -481,6 +493,7 @@ export interface RootRouteChildren {
   CategoriasRoute: typeof CategoriasRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
   CuentaRoute: typeof CuentaRoute
+  EliminarCuentaRoute: typeof EliminarCuentaRoute
   FavoritosRoute: typeof FavoritosRoute
   MensajesRoute: typeof MensajesRoute
   OfertasRoute: typeof OfertasRoute
@@ -573,6 +586,13 @@ declare module '@tanstack/react-router' {
       path: '/cuenta'
       fullPath: '/cuenta'
       preLoaderRoute: typeof CuentaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eliminar-cuenta': {
+      id: '/eliminar-cuenta'
+      path: '/eliminar-cuenta'
+      fullPath: '/eliminar-cuenta'
+      preLoaderRoute: typeof EliminarCuentaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favoritos': {
@@ -796,6 +816,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriasRoute: CategoriasRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
   CuentaRoute: CuentaRoute,
+  EliminarCuentaRoute: EliminarCuentaRoute,
   FavoritosRoute: FavoritosRoute,
   MensajesRoute: MensajesRoute,
   OfertasRoute: OfertasRoute,
