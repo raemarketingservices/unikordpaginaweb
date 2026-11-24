@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Home, RotateCcw } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 
 export function Proximamente({
@@ -27,19 +27,5 @@ export function Proximamente({
         </div>
       </div>
     </div>
-  );
-}
-
-export function PaginaEnConstruccion({ titulo }: { titulo: string }) {
-  return (
-    <Proximamente
-      titulo={titulo}
-      descripcion="Esta sección está en desarrollo. Pronto estará disponible."
-      accion={
-        <button type="button" className="btn-base btn-brand">
-          <Home className="h-4 w-4" /> Ir a la home
-        </button>
-      }
-    />
   );
 }

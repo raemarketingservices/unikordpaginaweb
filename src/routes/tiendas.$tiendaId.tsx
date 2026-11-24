@@ -189,7 +189,6 @@ function DetalleTienda() {
                 <Link to="/mensajes" search={{ tienda: tienda.id }} className="btn-base btn-outline">
                   <MessageCircle className="h-4 w-4" /> Contactar
                 </Link>
-                <button className="btn-base btn-primary">Seguir</button>
               </div>
             </div>
             <div className="mt-4 grid gap-3 text-sm text-muted-foreground">

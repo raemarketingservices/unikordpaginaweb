@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Heart, MapPin, Truck, CalendarCheck, Store as StoreIcon, Users, ArrowUpRight, Package, Briefcase } from "lucide-react";
 import { formatearRD, type Producto, type Servicio, type Tienda } from "@/data/marketplace";
 import { estadoInventario } from "@/lib/inventario";
+import { alternarFavorito, useFavoritos } from "@/lib/favoritos";
+import { toast } from "sonner";
 import { BadgeVerificado, ChipInventario, Estrellas, Etiqueta } from "./Primitivos";
 
 export function TarjetaProducto({ producto }: { producto: Producto }) {
@@ -10,32 +12,46 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
     : 0;
   const inventario = estadoInventario(producto);
   const agotado = inventario.controlada && inventario.agotado;
+  const favorito = useFavoritos().includes(producto.id);
 
   return (
     <article className="card-uniko group flex flex-col overflow-hidden">
       <div className="relative aspect-4/3 overflow-hidden bg-muted">
+        <Link
+          to="/productos/$productoId"
+          params={{ productoId: producto.id }}
+          aria-label={`Ver ${producto.titulo}`}
+          className="block h-full w-full"
+        >
         {producto.imagen ? <img
           src={producto.imagen}
           alt={producto.titulo}
           loading="lazy"
           className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${agotado ? "opacity-55 grayscale" : ""}`}
         /> : <div className="grid h-full place-items-center text-muted-foreground"><Package className="h-10 w-10" /></div>}
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        </Link>
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {descuento > 0 ? <Etiqueta>-{descuento}%</Etiqueta> : null}
           {producto.nuevo && !agotado ? <Etiqueta tono="primary">Nuevo</Etiqueta> : null}
           {agotado ? <Etiqueta tono="neutro">Agotado</Etiqueta> : null}
         </div>
         <button
           type="button"
-          aria-label="Agregar a favoritos"
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-card/90 text-primary shadow-sm transition-colors hover:text-brand"
+          aria-label={favorito ? "Quitar de favoritos" : "Agregar a favoritos"}
+          aria-pressed={favorito}
+          onClick={() =>
+            toast.success(alternarFavorito(producto.id) ? "Guardado en favoritos" : "Quitado de favoritos")
+          }
+          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-card/90 shadow-sm transition-colors hover:text-brand ${favorito ? "text-brand" : "text-primary"}`}
         >
-          <Heart className="h-4 w-4" />
+          <Heart className={`h-4 w-4 ${favorito ? "fill-current" : ""}`} />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="line-clamp-2 text-sm font-semibold text-foreground">{producto.titulo}</h3>
+        <Link to="/productos/$productoId" params={{ productoId: producto.id }} className="hover:text-brand">
+          <h3 className="line-clamp-2 text-sm font-semibold text-foreground">{producto.titulo}</h3>
+        </Link>
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="text-lg font-bold text-brand">{formatearRD(producto.precio)}</span>
           {producto.precioAnterior ? (
@@ -82,7 +98,12 @@ export function TarjetaProducto({ producto }: { producto: Producto }) {
 export function TarjetaServicio({ servicio }: { servicio: Servicio }) {
   return (
     <article className="card-uniko group flex flex-col overflow-hidden">
-      <div className="relative aspect-16/9 overflow-hidden bg-muted">
+      <Link
+        to="/servicios/$servicioId"
+        params={{ servicioId: servicio.id }}
+        aria-label={`Ver ${servicio.titulo}`}
+        className="relative block aspect-16/9 overflow-hidden bg-muted"
+      >
         {servicio.imagen ? <img
           src={servicio.imagen}
           alt={servicio.titulo}
@@ -94,7 +115,7 @@ export function TarjetaServicio({ servicio }: { servicio: Servicio }) {
             <Etiqueta tono="primary">Recomendado</Etiqueta>
           </div>
         ) : null}
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="line-clamp-2 text-sm font-semibold text-foreground">{servicio.titulo}</h3>
         <p className="text-base font-bold text-brand">Desde {formatearRD(servicio.desde)}</p>
@@ -131,10 +152,10 @@ export function TarjetaServicio({ servicio }: { servicio: Servicio }) {
 export function TarjetaTienda({ tienda }: { tienda: Tienda }) {
   return (
     <article className="card-uniko overflow-hidden">
-      <div className="h-24 overflow-hidden bg-muted">
+      <Link to="/tiendas/$tiendaId" params={{ tiendaId: tienda.id }} aria-label={`Ver ${tienda.nombre}`} className="block h-24 overflow-hidden bg-muted">
         {tienda.portada ? <img src={tienda.portada} alt="" loading="lazy" className="h-full w-full object-cover" /> :
           <div className="grid h-full place-items-center text-muted-foreground"><StoreIcon className="h-8 w-8" /></div>}
-      </div>
+      </Link>
       <div className="px-4 pb-4">
         {tienda.logo ? <img
           src={tienda.logo}
@@ -164,9 +185,6 @@ export function TarjetaTienda({ tienda }: { tienda: Tienda }) {
           >
             Ver tienda
           </Link>
-          <button type="button" className="btn-base btn-outline px-3 py-2 text-[13px]">
-            Seguir
-          </button>
         </div>
       </div>
     </article>
