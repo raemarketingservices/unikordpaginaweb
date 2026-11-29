@@ -1,0 +1,13 @@
+// Web estática de UNIKO-RD en Cloudflare (siempre en línea). Los datos siguen en el homelab:
+// las rutas /rest /auth /storage /realtime /functions /api están EXCLUIDAS del Worker
+// (rutas sin script, ver PUBLICAR-CLOUDFLARE.md) y van por el túnel al homelab.
+// Desplegar: ver cloudflare-web/desplegar.sh
+{
+  "name": "uniko-web-static",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "../.output/public",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false
+}

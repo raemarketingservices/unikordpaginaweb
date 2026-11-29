@@ -13,7 +13,10 @@ export default defineConfig({
     client: { entry: "client" },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
-    server: { entry: "server" },
+    // UNIKO_SPA=true → web estática (_shell.html) para Cloudflare; el homelab sigue con SSR.
+    ...(process.env["UNIKO_SPA"] === "true"
+      ? { spa: { enabled: true } }
+      : { server: { entry: "server" } }),
   },
   vite: {
     plugins: process.env["UNIKO_LOCAL_MESSAGES"] === "true" ? [localAdmin(), localMessages()] : [],
