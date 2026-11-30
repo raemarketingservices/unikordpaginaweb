@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AuthProvider } from "@/lib/auth";
+import { AuthProvider, useAuth } from "@/lib/auth";
 import { LOCAL_CATALOG } from "@/lib/local-catalog";
 import { CartProvider } from "@/lib/cart";
 import { Toaster } from "@/components/ui/sonner";
@@ -20,7 +20,8 @@ import { Header } from "@/components/uniko/Header";
 import { Footer } from "@/components/uniko/Footer";
 import { NavMovil } from "@/components/uniko/NavMovil";
 import { Chatbot } from "@/components/uniko/Chatbot";
-import { api } from '@/lib/cloudflare';
+import { UnikoHelper } from "@/components/uniko/UnikoHelper";
+import { api } from "@/lib/cloudflare";
 import { DATA_SOURCE } from "@/lib/data-source";
 import { supabase } from "@/lib/supabase";
 import { aplicarApariencia, fetchApariencia } from "@/lib/apariencia";
@@ -145,15 +146,22 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
-    if (!import.meta.env['VITE_LOCAL_ADMIN']) return;
-    const update = () => { void api<Record<string,string>>('/api/app-settings').then(settings => {
-      for (const key of ['primary','brand']) if (settings[key]) document.documentElement.style.setProperty(`--${key}`, settings[key]);
-    }).catch(() => {}); };
-    update(); window.addEventListener('unikord:appearance', update);
-    return () => window.removeEventListener('unikord:appearance', update);
+    if (!import.meta.env["VITE_LOCAL_ADMIN"]) return;
+    const update = () => {
+      void api<Record<string, string>>("/api/app-settings")
+        .then((settings) => {
+          for (const key of ["primary", "brand"])
+            if (settings[key])
+              document.documentElement.style.setProperty(`--${key}`, settings[key]);
+        })
+        .catch(() => {});
+    };
+    update();
+    window.addEventListener("unikord:appearance", update);
+    return () => window.removeEventListener("unikord:appearance", update);
   }, []);
-  const entrance = useRouterState({ select: s => s.location.pathname === '/auth' });
-  const pathname = useRouterState({ select: s => s.location.pathname });
+  const entrance = useRouterState({ select: (s) => s.location.pathname === "/auth" });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const router = useRouter();
   useEffect(() => {
     if (LOCAL_CATALOG) void router.invalidate();
@@ -161,7 +169,10 @@ function RootComponent() {
   // Apariencia (letra, tamaños, reemplazos de texto) editable desde /admin, aplicada en vivo.
   useEffect(() => {
     if (DATA_SOURCE !== "supabase") return;
-    const cargar = () => void fetchApariencia().then(aplicarApariencia).catch(() => {});
+    const cargar = () =>
+      void fetchApariencia()
+        .then(aplicarApariencia)
+        .catch(() => {});
     cargar();
     const canal = supabase
       .channel("uniko-apariencia")
@@ -180,7 +191,16 @@ function RootComponent() {
       timer = setTimeout(() => void router.invalidate(), 800);
     };
     let canal = supabase.channel("uniko-catalogo");
-    for (const table of ["products", "stores", "services", "categories", "properties", "property_agents", "vehicles", "vehicle_providers"])
+    for (const table of [
+      "products",
+      "stores",
+      "services",
+      "categories",
+      "properties",
+      "property_agents",
+      "vehicles",
+      "vehicle_providers",
+    ])
       canal = canal.on("postgres_changes", { event: "*", schema: "public", table }, refrescar);
     canal.subscribe();
     return () => {
@@ -206,15 +226,23 @@ function RootComponent() {
             )}
             <main className="flex-1">
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <div key={pathname} className="uniko-enter"><Outlet /></div>
+              <div key={pathname} className="uniko-enter">
+                <Outlet />
+              </div>
             </main>
             {!entrance && <Footer />}
             {!entrance && <NavMovil />}
-            {!entrance && <Chatbot />}
+            {!entrance && <AsistenteFlotante />}
           </div>
           <Toaster position="top-center" richColors closeButton />
         </CartProvider>
       </AuthProvider>
     </QueryClientProvider>
   );
+}
+
+// Con sesión: Uniko Helper (IA). Sin sesión: el chatbot de búsqueda de siempre.
+function AsistenteFlotante() {
+  const { session } = useAuth();
+  return session ? <UnikoHelper /> : <Chatbot />;
 }

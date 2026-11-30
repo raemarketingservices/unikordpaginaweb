@@ -29,6 +29,7 @@ import { Route as AfiliadosIndexRouteImport } from './routes/afiliados.index'
 import { Route as AfiliadosSlugRouteImport } from './routes/afiliados.$slug'
 import { Route as AfiliadosPanelRouteImport } from './routes/afiliados.panel'
 import { Route as AfiliadosTerminosRouteImport } from './routes/afiliados.terminos'
+import { Route as ApiHelperRouteImport } from './routes/api/helper'
 import { Route as CategoriasCategoriaSlugRouteImport } from './routes/categorias.$categoriaSlug'
 import { Route as LegalIndexRouteImport } from './routes/legal.index'
 import { Route as LegalDocRouteImport } from './routes/legal.$doc'
@@ -148,6 +149,11 @@ const AfiliadosTerminosRoute = AfiliadosTerminosRouteImport.update({
   path: '/afiliados/terminos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHelperRoute = ApiHelperRouteImport.update({
+  id: '/api/helper',
+  path: '/api/helper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriasCategoriaSlugRoute = CategoriasCategoriaSlugRouteImport.update({
   id: '/$categoriaSlug',
   path: '/$categoriaSlug',
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/afiliados/$slug': typeof AfiliadosSlugRoute
   '/afiliados/panel': typeof AfiliadosPanelRoute
   '/afiliados/terminos': typeof AfiliadosTerminosRoute
+  '/api/helper': typeof ApiHelperRoute
   '/categorias/$categoriaSlug': typeof CategoriasCategoriaSlugRoute
   '/legal/$doc': typeof LegalDocRoute
   '/productos/$productoId': typeof ProductosProductoIdRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/afiliados/$slug': typeof AfiliadosSlugRoute
   '/afiliados/panel': typeof AfiliadosPanelRoute
   '/afiliados/terminos': typeof AfiliadosTerminosRoute
+  '/api/helper': typeof ApiHelperRoute
   '/categorias/$categoriaSlug': typeof CategoriasCategoriaSlugRoute
   '/legal/$doc': typeof LegalDocRoute
   '/productos/$productoId': typeof ProductosProductoIdRoute
@@ -340,6 +348,7 @@ export interface FileRoutesById {
   '/afiliados/$slug': typeof AfiliadosSlugRoute
   '/afiliados/panel': typeof AfiliadosPanelRoute
   '/afiliados/terminos': typeof AfiliadosTerminosRoute
+  '/api/helper': typeof ApiHelperRoute
   '/categorias/$categoriaSlug': typeof CategoriasCategoriaSlugRoute
   '/legal/$doc': typeof LegalDocRoute
   '/productos/$productoId': typeof ProductosProductoIdRoute
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/afiliados/$slug'
     | '/afiliados/panel'
     | '/afiliados/terminos'
+    | '/api/helper'
     | '/categorias/$categoriaSlug'
     | '/legal/$doc'
     | '/productos/$productoId'
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/afiliados/$slug'
     | '/afiliados/panel'
     | '/afiliados/terminos'
+    | '/api/helper'
     | '/categorias/$categoriaSlug'
     | '/legal/$doc'
     | '/productos/$productoId'
@@ -462,6 +473,7 @@ export interface FileRouteTypes {
     | '/afiliados/$slug'
     | '/afiliados/panel'
     | '/afiliados/terminos'
+    | '/api/helper'
     | '/categorias/$categoriaSlug'
     | '/legal/$doc'
     | '/productos/$productoId'
@@ -503,6 +515,7 @@ export interface RootRouteChildren {
   AfiliadosSlugRoute: typeof AfiliadosSlugRoute
   AfiliadosPanelRoute: typeof AfiliadosPanelRoute
   AfiliadosTerminosRoute: typeof AfiliadosTerminosRoute
+  ApiHelperRoute: typeof ApiHelperRoute
   LegalDocRoute: typeof LegalDocRoute
   ProductosProductoIdRoute: typeof ProductosProductoIdRoute
   PropiedadesPropiedadIdRoute: typeof PropiedadesPropiedadIdRoute
@@ -663,6 +676,13 @@ declare module '@tanstack/react-router' {
       path: '/afiliados/terminos'
       fullPath: '/afiliados/terminos'
       preLoaderRoute: typeof AfiliadosTerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/helper': {
+      id: '/api/helper'
+      path: '/api/helper'
+      fullPath: '/api/helper'
+      preLoaderRoute: typeof ApiHelperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/categorias/$categoriaSlug': {
@@ -826,6 +846,7 @@ const rootRouteChildren: RootRouteChildren = {
   AfiliadosSlugRoute: AfiliadosSlugRoute,
   AfiliadosPanelRoute: AfiliadosPanelRoute,
   AfiliadosTerminosRoute: AfiliadosTerminosRoute,
+  ApiHelperRoute: ApiHelperRoute,
   LegalDocRoute: LegalDocRoute,
   ProductosProductoIdRoute: ProductosProductoIdRoute,
   PropiedadesPropiedadIdRoute: PropiedadesPropiedadIdRoute,
