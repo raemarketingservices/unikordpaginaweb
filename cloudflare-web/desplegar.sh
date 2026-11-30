@@ -11,8 +11,19 @@ cd "$(dirname "$0")/.."
 : "${CLOUDFLARE_API_TOKEN:?falta}" "${CLOUDFLARE_ACCOUNT_ID:?falta}" "${VITE_SUPABASE_PUBLISHABLE_KEY:?falta}"
 
 rm -rf .output
+# El prerender del shell de TanStack falla (y a veces se queda colgado): cuando arranca, el
+# build ya está completo, así que le damos 30 s y lo cortamos. El shell lo pintamos abajo.
+LOG=$(mktemp)
 UNIKO_SPA=true NITRO_PRESET=node-server VITE_DATA_SOURCE=supabase \
-  VITE_SUPABASE_URL=https://uniko-rd.com npm run build || true  # el prerender del shell falla; lo hacemos abajo
+  VITE_SUPABASE_URL=https://uniko-rd.com npm run build > "$LOG" 2>&1 &
+B=$!
+until grep -q "\[prerender\] Prerendering" "$LOG" || ! kill -0 $B 2>/dev/null; do sleep 5; done
+for _ in $(seq 1 6); do kill -0 $B 2>/dev/null || break; sleep 5; done
+if kill -0 $B 2>/dev/null; then
+  W=$(cat /proc/$B/winpid 2>/dev/null || true)
+  [ -n "$W" ] && taskkill //T //F //PID "$W" >/dev/null 2>&1 || kill $B
+fi
+grep -E "error TS|Build failed" "$LOG" && exit 1
 test -f .output/server/index.mjs
 
 # Caparazón SPA: el servidor con TSS_SHELL=true pinta solo la raíz.
