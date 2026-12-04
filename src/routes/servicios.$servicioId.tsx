@@ -13,6 +13,7 @@ import { BadgeVerificado, Estrellas, Etiqueta, TituloSeccion } from "@/component
 import { TarjetaServicio } from "@/components/uniko/Tarjetas";
 import { fetchServicios } from "@/lib/queries";
 import type { Servicio } from "@/data/marketplace";
+import { Reportar } from "@/components/uniko/Reportar";
 
 export const Route = createFileRoute("/servicios/$servicioId")({
   loader: async ({ params }) => {
@@ -83,6 +84,7 @@ function DetalleServicio() {
 
         <div className="min-w-0">
           <h1 className="text-2xl leading-snug sm:text-3xl">{servicio.titulo}</h1>
+          <Reportar tipo="servicio" objetivoId={servicio.id} objetivoNombre={servicio.titulo} className="mt-1" />
           <p className="mt-2 text-base font-bold text-brand">Desde {formatearRD(servicio.desde)}</p>
           <div className="mt-2 flex min-w-0 items-center gap-1.5 text-xs font-medium text-foreground">
             <span className="truncate">{servicio.proveedor}</span>

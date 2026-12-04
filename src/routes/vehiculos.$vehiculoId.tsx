@@ -24,6 +24,7 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { enlaceWhatsapp } from "@/lib/propiedades";
 import { COMBUSTIBLES, TIPOS_VEHICULO, dinero, fetchVehiculo, nombreVehiculo } from "@/lib/vehiculos";
+import { Reportar } from "@/components/uniko/Reportar";
 
 export const Route = createFileRoute("/vehiculos/$vehiculoId")({
   loader: async ({ params }) => {
@@ -147,6 +148,7 @@ function DetalleVehiculo() {
               {TIPOS_VEHICULO[v.tipo]}
             </p>
             <h1 className="mt-1 text-2xl">{nombreVehiculo(v)}</h1>
+            <Reportar tipo="vehiculo" objetivoId={v.id} objetivoNombre={nombreVehiculo(v)} className="mt-1" />
             <p className="mt-2 text-3xl font-bold text-primary">
               {dinero(v.tarifa_dia, v.moneda)}
               <span className="text-sm font-semibold text-muted-foreground"> / día</span>

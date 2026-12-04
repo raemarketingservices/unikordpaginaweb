@@ -36,6 +36,7 @@ import {
   Building2,
   CarFront,
   BadgePercent,
+  Flag,
   type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -49,6 +50,7 @@ import { PanelApariencia } from "@/components/admin/Apariencia";
 import { GestionPropiedades } from "@/components/admin/GestionPropiedades";
 import { GestionVehiculos } from "@/components/admin/GestionVehiculos";
 import { GestionAfiliados } from "@/components/admin/GestionAfiliados";
+import { GestionReportes } from "@/components/admin/GestionReportes";
 import { Captcha, type CaptchaRef } from "@/components/uniko/Captcha";
 import { LocalAdmin } from "@/components/admin/LocalAdmin";
 import { LOCAL_CATALOG } from "@/lib/local-catalog";
@@ -196,7 +198,7 @@ function mergeConfig(type: TipoBloque, db: Record<string, unknown>): Record<stri
   return out;
 }
 
-type SeccionAdmin = "home" | "usuarios" | "tiendas" | "productos" | "propiedades" | "vehiculos" | "afiliados" | "chatbot" | "apariencia";
+type SeccionAdmin = "home" | "usuarios" | "tiendas" | "productos" | "propiedades" | "vehiculos" | "afiliados" | "reportes" | "chatbot" | "apariencia";
 
 const SECCIONES: { id: SeccionAdmin; etiqueta: string; icono: LucideIcon }[] = [
   { id: "home", etiqueta: "Home", icono: Home },
@@ -206,6 +208,7 @@ const SECCIONES: { id: SeccionAdmin; etiqueta: string; icono: LucideIcon }[] = [
   { id: "propiedades", etiqueta: "Propiedades", icono: Building2 },
   { id: "vehiculos", etiqueta: "Vehículos", icono: CarFront },
   { id: "afiliados", etiqueta: "Afiliados", icono: BadgePercent },
+  { id: "reportes", etiqueta: "Reportes", icono: Flag },
   { id: "chatbot", etiqueta: "Chatbot", icono: Bot },
   { id: "apariencia", etiqueta: "Apariencia", icono: Type },
 ];
@@ -1139,6 +1142,8 @@ function Admin() {
           <GestionAfiliados />
         </div>
       )}
+
+      {seccion === "reportes" && <GestionReportes />}
 
       {seccion === "apariencia" && (
         <div className="card-uniko overflow-hidden">

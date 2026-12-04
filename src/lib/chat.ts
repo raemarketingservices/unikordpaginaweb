@@ -211,6 +211,7 @@ export function suscribirCambios(conversationId: string | null, onChange: () => 
 
 const TRADUCCIONES: [RegExp, string][] = [
   [/sesion_requerida/i, "Inicia sesión para chatear."],
+  [/conversacion_bloqueada/i, "Esta conversación está bloqueada. No se pueden enviar mensajes."],
   [/tienda_no_disponible/i, "Esa tienda todavía no está disponible."],
   [/sin_tienda_propia/i, "Necesitas una tienda aprobada para escribir a otra tienda."],
   [/tienda_duplicada/i, "No puedes escribirte a ti mismo."],

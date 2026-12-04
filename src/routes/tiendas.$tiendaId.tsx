@@ -16,6 +16,7 @@ import { TarjetaProducto } from "@/components/uniko/Tarjetas";
 import { fetchTiendas, fetchProductos, fetchMiRating, guardarRating } from "@/lib/queries";
 import { useAuth } from "@/lib/auth";
 import type { Tienda, Producto } from "@/data/marketplace";
+import { Reportar } from "@/components/uniko/Reportar";
 
 export const Route = createFileRoute("/tiendas/$tiendaId")({
   loader: async ({ params }) => {
@@ -185,6 +186,7 @@ function DetalleTienda() {
           <div className="card-uniko p-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">{tienda.nombre}</h2>
+              <Reportar tipo="tienda" objetivoId={tienda.id} objetivoNombre={tienda.nombre} />
               <div className="flex gap-2">
                 <Link to="/mensajes" search={{ tienda: tienda.id }} className="btn-base btn-outline">
                   <MessageCircle className="h-4 w-4" /> Contactar

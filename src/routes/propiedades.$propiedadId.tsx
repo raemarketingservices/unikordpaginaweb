@@ -21,6 +21,7 @@ import {
   fetchPropiedad,
   precioTexto,
 } from "@/lib/propiedades";
+import { Reportar } from "@/components/uniko/Reportar";
 
 export const Route = createFileRoute("/propiedades/$propiedadId")({
   loader: async ({ params }) => {
@@ -123,6 +124,7 @@ function DetallePropiedad() {
               {OPERACIONES[p.operacion]}
             </span>
             <h1 className="mt-3 text-2xl">{p.titulo}</h1>
+            <Reportar tipo="propiedad" objetivoId={p.id} objetivoNombre={p.titulo} className="mt-1" />
             <p className="mt-2 text-3xl font-bold text-primary">{precioTexto(p)}</p>
             <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
               <MapPin className="h-4 w-4" />

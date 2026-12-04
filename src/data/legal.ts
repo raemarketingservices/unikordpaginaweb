@@ -90,6 +90,9 @@ export const DOCS: DocLegal[] = [
           "Enviar spam, mensajes masivos no solicitados ni realizar publicidad engañosa (Ley 126-02 y Ley 87-01).",
           "Extraer datos del sitio mediante robots o scraping, revender cuentas o interferir con la seguridad del servicio.",
           "Operar fuera de la plataforma para evitar estas reglas una vez establecido el contacto, cuando ello perjudique a los usuarios o a UNIKO-RD.",
+          "UNIKO-RD tiene tolerancia cero con el contenido ofensivo, abusivo o ilegal y con los usuarios que acosen a otros.",
+          "Cualquier usuario puede reportar productos, tiendas, servicios, propiedades, vehículos y conversaciones con el botón «Reportar», y bloquear a otro usuario desde el chat con el botón «Bloquear».",
+          "El equipo de UNIKO-RD revisa los reportes en un plazo máximo de 24 horas, retira el contenido que incumpla estas normas y suspende o elimina las cuentas de quienes lo publicaron.",
         ],
       },
       {

@@ -22,6 +22,7 @@ import { useAuth } from '@/lib/auth';
 import { CompraAcceso } from '@/components/uniko/CompraAcceso';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { Producto } from "@/data/marketplace";
+import { Reportar } from "@/components/uniko/Reportar";
 
 export const Route = createFileRoute("/productos/$productoId")({
   loader: async ({ params }) => {
@@ -145,6 +146,7 @@ function DetalleProducto() {
 
         <div className="min-w-0">
           <h1 className="text-2xl leading-snug sm:text-3xl">{producto.titulo}</h1>
+          <Reportar tipo="producto" objetivoId={producto.id} objetivoNombre={producto.titulo} className="mt-1" />
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <Estrellas rating={producto.rating} resenas={producto.resenas} />
             <ChipInventario producto={producto} />

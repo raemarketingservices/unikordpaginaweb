@@ -14,6 +14,10 @@ import {
   type Mensaje,
   type TiendaChat,
 } from "@/lib/chat";
+import { toast } from "sonner";
+import { Ban } from "lucide-react";
+import { bloquearConversacion, fetchMisBloqueos } from "@/lib/moderacion";
+import { Reportar } from "@/components/uniko/Reportar";
 
 type Busqueda = { tienda?: string | undefined; c?: string | undefined };
 
@@ -59,8 +63,13 @@ function Mensajes() {
     if (!miId || cargando.current) return;
     cargando.current = true;
     try {
-      const [convs, tds] = await Promise.all([fetchConversaciones(miId), fetchTiendasDeChat(miId)]);
-      setConversaciones(convs);
+      const [convs, tds, bloqueos] = await Promise.all([
+        fetchConversaciones(miId),
+        fetchTiendasDeChat(miId),
+        fetchMisBloqueos(),
+      ]);
+      // Lo que bloqueé desaparece de mi bandeja (Guideline 1.2).
+      setConversaciones(convs.filter((c) => !bloqueos.has(c.id)));
       setTiendas(tds);
       setError("");
     } catch (e) {
@@ -151,6 +160,24 @@ function Mensajes() {
   }
 
   const seleccion = conversaciones.find((c) => c.id === activa) ?? null;
+
+  async function bloquear() {
+    if (!seleccion) return;
+    if (
+      !window.confirm(
+        `¿Bloquear a ${seleccion.contraparte}? No podrán escribirse más y la conversación desaparecerá de tu bandeja.`,
+      )
+    )
+      return;
+    try {
+      await bloquearConversacion(seleccion.id);
+      toast.success(`Bloqueaste a ${seleccion.contraparte}.`);
+      setActiva(null);
+      await recargar();
+    } catch (e) {
+      toast.error(`No se pudo bloquear: ${e instanceof Error ? e.message : "error"}`);
+    }
+  }
   const escribiendoDesde = misTiendas.find((t) => t.id === escribiendoComo) ?? null;
 
   async function enviar(e: React.FormEvent) {
@@ -308,11 +335,29 @@ function Mensajes() {
                 ? seleccion.contraparte
                 : (tiendas.find((t) => t.id === nuevaTienda)?.nombre ?? "Selecciona una tienda")}
             </h2>
-            {seleccion?.tipo === "tienda_tienda" && (
-              <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">
-                Entre tiendas
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {seleccion?.tipo === "tienda_tienda" && (
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">
+                  Entre tiendas
+                </span>
+              )}
+              {seleccion && (
+                <>
+                  <Reportar
+                    tipo="conversacion"
+                    objetivoId={seleccion.id}
+                    objetivoNombre={`Chat con ${seleccion.contraparte}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void bloquear()}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-destructive"
+                  >
+                    <Ban className="h-3.5 w-3.5" /> Bloquear
+                  </button>
+                </>
+              )}
+            </div>
           </header>
 
           <div ref={fondo} aria-live="polite" className="my-5 flex-1 space-y-3 overflow-y-auto">
