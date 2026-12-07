@@ -40,8 +40,8 @@ function CarritoPagina() {
         </button>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <ul className="grid gap-3">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-3">
           {items.map((item) => (
             <li key={item.id} className="card-uniko flex gap-4 p-4">
               <img
@@ -51,7 +51,7 @@ function CarritoPagina() {
                 loading="lazy"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-bold">{item.titulo}</p>
+                <p className="line-clamp-2 break-words font-bold">{item.titulo}</p>
                 <p className="truncate text-xs text-muted-foreground">{item.tienda}</p>
                 <p className="mt-1 font-bold text-brand">{formatearRD(item.precio)}</p>
               </div>

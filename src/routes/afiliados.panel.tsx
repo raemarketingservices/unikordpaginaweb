@@ -329,7 +329,7 @@ function TabProductos({
     );
 
   return (
-    <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section className="card-uniko p-4">
         <h2 className="text-lg">Agregar productos</h2>
         <label className="relative mt-3 block">

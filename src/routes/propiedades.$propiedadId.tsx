@@ -69,7 +69,7 @@ function DetallePropiedad() {
         <ArrowLeft className="h-4 w-4" /> Volver a propiedades
       </Link>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
             {p.fotos[foto] ? (

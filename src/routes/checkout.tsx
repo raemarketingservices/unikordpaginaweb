@@ -192,7 +192,7 @@ function CheckoutPagina() {
         Completa tus datos y te contactamos para coordinar la entrega y el pago.
       </p>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <form onSubmit={enviar} className="card-uniko grid gap-4 p-6" noValidate>
           <div className="grid gap-1.5">
             <label htmlFor="co-nombre" className="text-sm font-semibold">
@@ -328,7 +328,7 @@ function CheckoutPagina() {
 
         <aside className="card-uniko h-fit p-5">
           <h2 className="text-lg font-bold">Tu pedido</h2>
-          <ul className="mt-3 grid gap-2 text-sm">
+          <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 text-sm">
             {items.map((i) => (
               <li key={i.id} className="flex justify-between gap-3">
                 <span className="min-w-0 truncate text-muted-foreground">
