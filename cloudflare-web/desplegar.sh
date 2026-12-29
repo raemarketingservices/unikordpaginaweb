@@ -10,6 +10,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${CLOUDFLARE_API_TOKEN:?falta}" "${CLOUDFLARE_ACCOUNT_ID:?falta}" "${VITE_SUPABASE_PUBLISHABLE_KEY:?falta}"
 
+# Se conservan 30 días los JS/CSS de versiones anteriores: quien tenga la página abierta (o reciba
+# el HTML viejo mientras Cloudflare cambia de versión) los sigue encontrando.
+VIEJOS=.wrangler/assets-previos
+mkdir -p "$VIEJOS"
+[ -d .output/public/assets ] && cp -p .output/public/assets/* "$VIEJOS/"
+find "$VIEJOS" -type f -mtime +30 -delete
+
 rm -rf .output
 # El prerender del shell de TanStack falla (y a veces se queda colgado): cuando arranca, el
 # build ya está completo, así que le damos 30 s y lo cortamos. El shell lo pintamos abajo.
@@ -31,5 +38,6 @@ TSS_SHELL=true PORT=5099 HOST=127.0.0.1 node .output/server/index.mjs & SRV=$!
 trap 'kill $SRV 2>/dev/null || true' EXIT
 for _ in $(seq 1 30); do curl -sf -o .output/public/index.html http://127.0.0.1:5099/ && break; sleep 1; done
 grep -q '<html' .output/public/index.html
+cp -pn "$VIEJOS"/* .output/public/assets/ 2>/dev/null || true
 
 (cd cloudflare-web && npx -y wrangler@4.45.0 deploy --config wrangler.jsonc)

@@ -195,7 +195,7 @@ export function Header() {
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
               activeProps={{ className: "bg-accent text-primary" }}
-              className="rounded-full px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent hover:text-primary"
+              className="whitespace-nowrap rounded-full px-1.5 py-1.5 text-sm font-semibold text-foreground transition-colors xl:px-3 hover:bg-accent hover:text-primary"
             >
               {item.label}
             </Link>
