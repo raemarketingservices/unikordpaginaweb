@@ -172,6 +172,7 @@ export const DOCS: DocLegal[] = [
           "Cuenta: tipo de cuenta (usuario o tienda), fecha de creación y aceptación de términos.",
           "Datos de tienda (vendedores): nombre de la tienda, RNC si se informa, provincia, descripción, logotipo y fotos de portada.",
           "Contenido que usted publica: productos, servicios, reseñas y mensajes dentro del sitio.",
+          "Mensajeros de Envíos Unikos: provincia, datos de la motocicleta y placa, forma de cobro y fotos de la cédula y la licencia de conducir. Las fotos se guardan en un espacio privado que solo ven el mensajero y la administración.",
           "Técnicos: dirección IP, tipo de navegador y dispositivo, registros de acceso y tecnologías de almacenamiento local descritas en la Política de Cookies.",
         ],
       },
@@ -215,6 +216,7 @@ export const DOCS: DocLegal[] = [
         titulo: "7. Destinatarios y transferencias",
         items: [
           "Otros usuarios: los datos de la tienda (nombre, ubicación, reseñas, fotos) son públicos por diseño del marketplace.",
+          "Entregas: el mensajero de Envíos Unikos que acepta un pedido ve el nombre, teléfono y dirección del comprador mientras hace la entrega; la tienda ve el nombre, teléfono y placa del mensajero.",
           "Proveedores tecnológicos: alojamiento en la nube y gestión de la base de datos (Supabase) que operan bajo nuestras instrucciones.",
           "Autoridades: solo cuando exista mandato legal o requerimiento válido.",
           "UNIKO-RD no vende ni alquila sus datos personales a terceros.",

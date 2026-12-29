@@ -31,6 +31,8 @@ import { Route as AfiliadosPanelRouteImport } from './routes/afiliados.panel'
 import { Route as AfiliadosTerminosRouteImport } from './routes/afiliados.terminos'
 import { Route as ApiHelperRouteImport } from './routes/api/helper'
 import { Route as CategoriasCategoriaSlugRouteImport } from './routes/categorias.$categoriaSlug'
+import { Route as EnviosIndexRouteImport } from './routes/envios.index'
+import { Route as EnviosPanelRouteImport } from './routes/envios.panel'
 import { Route as LegalIndexRouteImport } from './routes/legal.index'
 import { Route as LegalDocRouteImport } from './routes/legal.$doc'
 import { Route as ProductosIndexRouteImport } from './routes/productos.index'
@@ -45,7 +47,6 @@ import { Route as TiendasTiendaIdRouteImport } from './routes/tiendas.$tiendaId'
 import { Route as VehiculosIndexRouteImport } from './routes/vehiculos.index'
 import { Route as VehiculosVehiculoIdRouteImport } from './routes/vehiculos.$vehiculoId'
 import { Route as VehiculosPublicarRouteImport } from './routes/vehiculos.publicar'
-import { Route as ApiDeliverySachaRouteImport } from './routes/api/delivery.sacha'
 import { Route as ApiWhatsappAvisarRouteImport } from './routes/api/whatsapp.avisar'
 import { Route as ApiWhatsappWebhookRouteImport } from './routes/api/whatsapp.webhook'
 
@@ -159,6 +160,16 @@ const CategoriasCategoriaSlugRoute = CategoriasCategoriaSlugRouteImport.update({
   path: '/$categoriaSlug',
   getParentRoute: () => CategoriasRoute,
 } as any)
+const EnviosIndexRoute = EnviosIndexRouteImport.update({
+  id: '/envios/',
+  path: '/envios/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnviosPanelRoute = EnviosPanelRouteImport.update({
+  id: '/envios/panel',
+  path: '/envios/panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalIndexRoute = LegalIndexRouteImport.update({
   id: '/legal/',
   path: '/legal/',
@@ -229,11 +240,6 @@ const VehiculosPublicarRoute = VehiculosPublicarRouteImport.update({
   path: '/vehiculos/publicar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiDeliverySachaRoute = ApiDeliverySachaRouteImport.update({
-  id: '/api/delivery/sacha',
-  path: '/api/delivery/sacha',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiWhatsappAvisarRoute = ApiWhatsappAvisarRouteImport.update({
   id: '/api/whatsapp/avisar',
   path: '/api/whatsapp/avisar',
@@ -267,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/afiliados/terminos': typeof AfiliadosTerminosRoute
   '/api/helper': typeof ApiHelperRoute
   '/categorias/$categoriaSlug': typeof CategoriasCategoriaSlugRoute
+  '/envios/panel': typeof EnviosPanelRoute
   '/legal/$doc': typeof LegalDocRoute
   '/productos/$productoId': typeof ProductosProductoIdRoute
   '/propiedades/$propiedadId': typeof PropiedadesPropiedadIdRoute
@@ -276,13 +283,13 @@ export interface FileRoutesByFullPath {
   '/vehiculos/$vehiculoId': typeof VehiculosVehiculoIdRoute
   '/vehiculos/publicar': typeof VehiculosPublicarRoute
   '/afiliados/': typeof AfiliadosIndexRoute
+  '/envios/': typeof EnviosIndexRoute
   '/legal/': typeof LegalIndexRoute
   '/productos/': typeof ProductosIndexRoute
   '/propiedades/': typeof PropiedadesIndexRoute
   '/servicios/': typeof ServiciosIndexRoute
   '/tiendas/': typeof TiendasIndexRoute
   '/vehiculos/': typeof VehiculosIndexRoute
-  '/api/delivery/sacha': typeof ApiDeliverySachaRoute
   '/api/whatsapp/avisar': typeof ApiWhatsappAvisarRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
 }
@@ -308,6 +315,7 @@ export interface FileRoutesByTo {
   '/afiliados/terminos': typeof AfiliadosTerminosRoute
   '/api/helper': typeof ApiHelperRoute
   '/categorias/$categoriaSlug': typeof CategoriasCategoriaSlugRoute
+  '/envios/panel': typeof EnviosPanelRoute
   '/legal/$doc': typeof LegalDocRoute
   '/productos/$productoId': typeof ProductosProductoIdRoute
   '/propiedades/$propiedadId': typeof PropiedadesPropiedadIdRoute
@@ -317,13 +325,13 @@ export interface FileRoutesByTo {
   '/vehiculos/$vehiculoId': typeof VehiculosVehiculoIdRoute
   '/vehiculos/publicar': typeof VehiculosPublicarRoute
   '/afiliados': typeof AfiliadosIndexRoute
+  '/envios': typeof EnviosIndexRoute
   '/legal': typeof LegalIndexRoute
   '/productos': typeof ProductosIndexRoute
   '/propiedades': typeof PropiedadesIndexRoute
   '/servicios': typeof ServiciosIndexRoute
   '/tiendas': typeof TiendasIndexRoute
   '/vehiculos': typeof VehiculosIndexRoute
-  '/api/delivery/sacha': typeof ApiDeliverySachaRoute
   '/api/whatsapp/avisar': typeof ApiWhatsappAvisarRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
 }
@@ -350,6 +358,7 @@ export interface FileRoutesById {
   '/afiliados/terminos': typeof AfiliadosTerminosRoute
   '/api/helper': typeof ApiHelperRoute
   '/categorias/$categoriaSlug': typeof CategoriasCategoriaSlugRoute
+  '/envios/panel': typeof EnviosPanelRoute
   '/legal/$doc': typeof LegalDocRoute
   '/productos/$productoId': typeof ProductosProductoIdRoute
   '/propiedades/$propiedadId': typeof PropiedadesPropiedadIdRoute
@@ -359,13 +368,13 @@ export interface FileRoutesById {
   '/vehiculos/$vehiculoId': typeof VehiculosVehiculoIdRoute
   '/vehiculos/publicar': typeof VehiculosPublicarRoute
   '/afiliados/': typeof AfiliadosIndexRoute
+  '/envios/': typeof EnviosIndexRoute
   '/legal/': typeof LegalIndexRoute
   '/productos/': typeof ProductosIndexRoute
   '/propiedades/': typeof PropiedadesIndexRoute
   '/servicios/': typeof ServiciosIndexRoute
   '/tiendas/': typeof TiendasIndexRoute
   '/vehiculos/': typeof VehiculosIndexRoute
-  '/api/delivery/sacha': typeof ApiDeliverySachaRoute
   '/api/whatsapp/avisar': typeof ApiWhatsappAvisarRoute
   '/api/whatsapp/webhook': typeof ApiWhatsappWebhookRoute
 }
@@ -393,6 +402,7 @@ export interface FileRouteTypes {
     | '/afiliados/terminos'
     | '/api/helper'
     | '/categorias/$categoriaSlug'
+    | '/envios/panel'
     | '/legal/$doc'
     | '/productos/$productoId'
     | '/propiedades/$propiedadId'
@@ -402,13 +412,13 @@ export interface FileRouteTypes {
     | '/vehiculos/$vehiculoId'
     | '/vehiculos/publicar'
     | '/afiliados/'
+    | '/envios/'
     | '/legal/'
     | '/productos/'
     | '/propiedades/'
     | '/servicios/'
     | '/tiendas/'
     | '/vehiculos/'
-    | '/api/delivery/sacha'
     | '/api/whatsapp/avisar'
     | '/api/whatsapp/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -434,6 +444,7 @@ export interface FileRouteTypes {
     | '/afiliados/terminos'
     | '/api/helper'
     | '/categorias/$categoriaSlug'
+    | '/envios/panel'
     | '/legal/$doc'
     | '/productos/$productoId'
     | '/propiedades/$propiedadId'
@@ -443,13 +454,13 @@ export interface FileRouteTypes {
     | '/vehiculos/$vehiculoId'
     | '/vehiculos/publicar'
     | '/afiliados'
+    | '/envios'
     | '/legal'
     | '/productos'
     | '/propiedades'
     | '/servicios'
     | '/tiendas'
     | '/vehiculos'
-    | '/api/delivery/sacha'
     | '/api/whatsapp/avisar'
     | '/api/whatsapp/webhook'
   id:
@@ -475,6 +486,7 @@ export interface FileRouteTypes {
     | '/afiliados/terminos'
     | '/api/helper'
     | '/categorias/$categoriaSlug'
+    | '/envios/panel'
     | '/legal/$doc'
     | '/productos/$productoId'
     | '/propiedades/$propiedadId'
@@ -484,13 +496,13 @@ export interface FileRouteTypes {
     | '/vehiculos/$vehiculoId'
     | '/vehiculos/publicar'
     | '/afiliados/'
+    | '/envios/'
     | '/legal/'
     | '/productos/'
     | '/propiedades/'
     | '/servicios/'
     | '/tiendas/'
     | '/vehiculos/'
-    | '/api/delivery/sacha'
     | '/api/whatsapp/avisar'
     | '/api/whatsapp/webhook'
   fileRoutesById: FileRoutesById
@@ -516,6 +528,7 @@ export interface RootRouteChildren {
   AfiliadosPanelRoute: typeof AfiliadosPanelRoute
   AfiliadosTerminosRoute: typeof AfiliadosTerminosRoute
   ApiHelperRoute: typeof ApiHelperRoute
+  EnviosPanelRoute: typeof EnviosPanelRoute
   LegalDocRoute: typeof LegalDocRoute
   ProductosProductoIdRoute: typeof ProductosProductoIdRoute
   PropiedadesPropiedadIdRoute: typeof PropiedadesPropiedadIdRoute
@@ -525,13 +538,13 @@ export interface RootRouteChildren {
   VehiculosVehiculoIdRoute: typeof VehiculosVehiculoIdRoute
   VehiculosPublicarRoute: typeof VehiculosPublicarRoute
   AfiliadosIndexRoute: typeof AfiliadosIndexRoute
+  EnviosIndexRoute: typeof EnviosIndexRoute
   LegalIndexRoute: typeof LegalIndexRoute
   ProductosIndexRoute: typeof ProductosIndexRoute
   PropiedadesIndexRoute: typeof PropiedadesIndexRoute
   ServiciosIndexRoute: typeof ServiciosIndexRoute
   TiendasIndexRoute: typeof TiendasIndexRoute
   VehiculosIndexRoute: typeof VehiculosIndexRoute
-  ApiDeliverySachaRoute: typeof ApiDeliverySachaRoute
   ApiWhatsappAvisarRoute: typeof ApiWhatsappAvisarRoute
   ApiWhatsappWebhookRoute: typeof ApiWhatsappWebhookRoute
 }
@@ -692,6 +705,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriasCategoriaSlugRouteImport
       parentRoute: typeof CategoriasRoute
     }
+    '/envios/': {
+      id: '/envios/'
+      path: '/envios'
+      fullPath: '/envios/'
+      preLoaderRoute: typeof EnviosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/envios/panel': {
+      id: '/envios/panel'
+      path: '/envios/panel'
+      fullPath: '/envios/panel'
+      preLoaderRoute: typeof EnviosPanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal/': {
       id: '/legal/'
       path: '/legal'
@@ -790,13 +817,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiculosPublicarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/delivery/sacha': {
-      id: '/api/delivery/sacha'
-      path: '/api/delivery/sacha'
-      fullPath: '/api/delivery/sacha'
-      preLoaderRoute: typeof ApiDeliverySachaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/whatsapp/avisar': {
       id: '/api/whatsapp/avisar'
       path: '/api/whatsapp/avisar'
@@ -847,6 +867,7 @@ const rootRouteChildren: RootRouteChildren = {
   AfiliadosPanelRoute: AfiliadosPanelRoute,
   AfiliadosTerminosRoute: AfiliadosTerminosRoute,
   ApiHelperRoute: ApiHelperRoute,
+  EnviosPanelRoute: EnviosPanelRoute,
   LegalDocRoute: LegalDocRoute,
   ProductosProductoIdRoute: ProductosProductoIdRoute,
   PropiedadesPropiedadIdRoute: PropiedadesPropiedadIdRoute,
@@ -856,13 +877,13 @@ const rootRouteChildren: RootRouteChildren = {
   VehiculosVehiculoIdRoute: VehiculosVehiculoIdRoute,
   VehiculosPublicarRoute: VehiculosPublicarRoute,
   AfiliadosIndexRoute: AfiliadosIndexRoute,
+  EnviosIndexRoute: EnviosIndexRoute,
   LegalIndexRoute: LegalIndexRoute,
   ProductosIndexRoute: ProductosIndexRoute,
   PropiedadesIndexRoute: PropiedadesIndexRoute,
   ServiciosIndexRoute: ServiciosIndexRoute,
   TiendasIndexRoute: TiendasIndexRoute,
   VehiculosIndexRoute: VehiculosIndexRoute,
-  ApiDeliverySachaRoute: ApiDeliverySachaRoute,
   ApiWhatsappAvisarRoute: ApiWhatsappAvisarRoute,
   ApiWhatsappWebhookRoute: ApiWhatsappWebhookRoute,
 }

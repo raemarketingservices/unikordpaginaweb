@@ -16,7 +16,7 @@ export const Route = createFileRoute("/eliminar-cuenta")({
       </ol>
       <p className="mt-4 text-sm text-muted-foreground">
         Se borran al instante tu cuenta y tus datos: perfil, tiendas y productos, servicios, propiedades,
-        vehículos, mensajes y perfil de afiliado. Los pedidos ya realizados se conservan sin tus datos
+        vehículos, mensajes y perfil de afiliado y de mensajero. Los pedidos ya realizados se conservan sin tus datos
         personales para la contabilidad de las tiendas. Si no puedes entrar a tu cuenta, escríbenos desde
         «Mensajes» o a nuestro WhatsApp y la eliminamos por ti.
       </p>

@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { BUCKET_MENSAJEROS, DOCUMENTOS, rutaDocumento } from "@/lib/envios";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -24,6 +25,18 @@ export function EliminarCuenta() {
 
   const eliminar = async () => {
     setBorrando(true);
+    // Las fotos de cédula y licencia no caen en cascada: se borran antes, con la sesión aún viva.
+    const uid = (await supabase.auth.getSession()).data.session?.user.id;
+    if (uid) {
+      const { error: errorFotos } = await supabase.storage
+        .from(BUCKET_MENSAJEROS)
+        .remove(DOCUMENTOS.map((d) => rutaDocumento(uid, d)));
+      if (errorFotos) {
+        setBorrando(false);
+        toast.error("No se pudieron borrar tus documentos. Intenta de nuevo.");
+        return;
+      }
+    }
     const { error } = await supabase.rpc("eliminar_mi_cuenta");
     if (error) {
       setBorrando(false);
@@ -44,7 +57,7 @@ export function EliminarCuenta() {
       <h2 className="text-base text-destructive">Eliminar mi cuenta</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Borra tu cuenta y tus datos: perfil, tiendas y productos, propiedades, vehículos, mensajes y
-        tu perfil de afiliado. Los pedidos ya hechos se conservan sin tus datos personales. No se puede deshacer.
+        tu perfil de afiliado y de mensajero. Los pedidos ya hechos se conservan sin tus datos personales. No se puede deshacer.
       </p>
       <button
         type="button"

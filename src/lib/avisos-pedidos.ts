@@ -26,8 +26,8 @@ export function usePedidosNuevos() {
   );
 }
 
-/** Escucha inserciones en purchase_requests mientras haya sesión. */
-export function useAvisosPedidos(userId: string | null, irAOrdenes: () => void) {
+/** Escucha pedidos nuevos y ofertas de envío mientras haya sesión. */
+export function useAvisosPedidos(userId: string | null, irAOrdenes: () => void, irAEnvios: () => void) {
   useEffect(() => {
     if (!userId) return;
     const canal = supabase
@@ -44,9 +44,21 @@ export function useAvisosPedidos(userId: string | null, irAOrdenes: () => void) 
           action: { label: "Ver pedido", onClick: irAOrdenes },
         });
       })
+      // Envíos Unikos: el RLS decide quién lo recibe (el mensajero elegido y el admin).
+      .on("postgres_changes", { event: "*", schema: "public", table: "deliveries" }, (p) => {
+        const e = p.new as { driver_id?: string | null; status?: string; comision?: number; provincia?: string };
+        if (e.driver_id === userId && e.status === "ofrecido")
+          toast.success(`Nuevo envío para ti: ganas ${formatearRD(Number(e.comision))}`, {
+            description: `Entrega en ${e.provincia ?? "RD"}. Míralo y decide si lo aceptas.`,
+            duration: 30000,
+            action: { label: "Ver envío", onClick: irAEnvios },
+          });
+        else if (p.eventType === "INSERT")
+          toast.info("Una tienda pidió un mensajero", { description: "Asígnalo en Admin → Envíos.", duration: 15000 });
+      })
       .subscribe();
     return () => {
       void supabase.removeChannel(canal);
     };
-  }, [userId, irAOrdenes]);
+  }, [userId, irAOrdenes, irAEnvios]);
 }

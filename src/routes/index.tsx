@@ -27,6 +27,7 @@ import { getLocalData } from "@/lib/local-db";
 import { Fragment } from "react";
 import { MapaMarketplace, puntosMapa } from "@/components/uniko/Mapa";
 import { PromoAfiliados } from "@/components/afiliados/PromoAfiliados";
+import { PromoEnvios } from "@/components/envios/PromoEnvios";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -118,6 +119,7 @@ function InicioEstatico({ data }: { data: HomeData }) {
       </section>
 
       <MapaMarketplace puntos={puntosMapa(tiendas, servicios)} />
+      <PromoEnvios />
       <PromoAfiliados />
 
       {/* CONFIANZA */}
@@ -272,6 +274,7 @@ function InicioPorBloques({
           {b.type === "hero" && (
             <>
               <MapaMarketplace puntos={puntosMapa(tiendas, servicios)} />
+              <PromoEnvios />
               <PromoAfiliados />
             </>
           )}

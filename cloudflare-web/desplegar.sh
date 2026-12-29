@@ -5,7 +5,7 @@
 #   VITE_ADMIN_EMAIL=<correo admin> bash cloudflare-web/desplegar.sh
 # Las rutas /rest /auth /storage /realtime /functions /api /graphql /pg de uniko-rd.com,
 # www. y app. están excluidas del Worker y siguen yendo al homelab por el túnel.
-# Los cambios en src/routes/api/* (WhatsApp, Sacha) se despliegan además en el homelab.
+# Los cambios en src/routes/api/* (WhatsApp, Uniko Helper) se despliegan además en el homelab.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${CLOUDFLARE_API_TOKEN:?falta}" "${CLOUDFLARE_ACCOUNT_ID:?falta}" "${VITE_SUPABASE_PUBLISHABLE_KEY:?falta}"

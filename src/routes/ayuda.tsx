@@ -17,7 +17,7 @@ const TEMAS: { titulo: string; preguntas: [string, string][] }[] = [
     preguntas: [
       ["¿Cómo compro?", "Agrega productos al carrito, pulsa «Finalizar compra», completa tus datos y la provincia de entrega. La tienda te contacta para confirmar."],
       ["¿Cómo pago?", "El pago es contra entrega: pagas al recibir tu pedido. La tienda puede acordar otros métodos contigo."],
-      ["¿Cuánto tarda la entrega?", "Los envíos se hacen con Sacha Pack. El plazo depende de la provincia y la tienda te lo confirma al procesar tu pedido."],
+      ["¿Cuánto tarda la entrega?", "Los envíos los hacen los mensajeros de Envíos Unikos. El plazo depende de la provincia y la tienda te lo confirma al procesar tu pedido."],
       ["¿Puedo guardar productos?", "Sí: toca el corazón de cualquier producto y lo verás en «Favoritos» en este dispositivo."],
     ],
   },
@@ -25,7 +25,7 @@ const TEMAS: { titulo: string; preguntas: [string, string][] }[] = [
     titulo: "Vender",
     preguntas: [
       ["¿Cómo abro mi tienda?", "Entra en «Vender en UNIKO-RD», crea tu cuenta y completa los datos de tu tienda, incluida su ubicación en el mapa. Sale publicada al instante."],
-      ["¿Cómo veo mis pedidos?", "En «Órdenes». Cuando entra un pedido nuevo te sale un aviso en la web y la app, y desde el pedido puedes enviarlo con Sacha Pack."],
+      ["¿Cómo veo mis pedidos?", "En «Órdenes». Cuando entra un pedido nuevo te sale un aviso en la web y la app, y desde el pedido puedes pedir un mensajero de Envíos Unikos."],
     ],
   },
   {

@@ -37,6 +37,7 @@ import {
   CarFront,
   BadgePercent,
   Flag,
+  Motorbike,
   type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -50,6 +51,7 @@ import { PanelApariencia } from "@/components/admin/Apariencia";
 import { GestionPropiedades } from "@/components/admin/GestionPropiedades";
 import { GestionVehiculos } from "@/components/admin/GestionVehiculos";
 import { GestionAfiliados } from "@/components/admin/GestionAfiliados";
+import { GestionEnvios } from "@/components/admin/GestionEnvios";
 import { GestionReportes } from "@/components/admin/GestionReportes";
 import { Captcha, type CaptchaRef } from "@/components/uniko/Captcha";
 import { LocalAdmin } from "@/components/admin/LocalAdmin";
@@ -198,7 +200,7 @@ function mergeConfig(type: TipoBloque, db: Record<string, unknown>): Record<stri
   return out;
 }
 
-type SeccionAdmin = "home" | "usuarios" | "tiendas" | "productos" | "propiedades" | "vehiculos" | "afiliados" | "reportes" | "chatbot" | "apariencia";
+type SeccionAdmin = "home" | "usuarios" | "tiendas" | "productos" | "propiedades" | "vehiculos" | "afiliados" | "envios" | "reportes" | "chatbot" | "apariencia";
 
 const SECCIONES: { id: SeccionAdmin; etiqueta: string; icono: LucideIcon }[] = [
   { id: "home", etiqueta: "Home", icono: Home },
@@ -208,6 +210,7 @@ const SECCIONES: { id: SeccionAdmin; etiqueta: string; icono: LucideIcon }[] = [
   { id: "propiedades", etiqueta: "Propiedades", icono: Building2 },
   { id: "vehiculos", etiqueta: "Vehículos", icono: CarFront },
   { id: "afiliados", etiqueta: "Afiliados", icono: BadgePercent },
+  { id: "envios", etiqueta: "Envíos", icono: Motorbike },
   { id: "reportes", etiqueta: "Reportes", icono: Flag },
   { id: "chatbot", etiqueta: "Chatbot", icono: Bot },
   { id: "apariencia", etiqueta: "Apariencia", icono: Type },
@@ -1140,6 +1143,12 @@ function Admin() {
       {seccion === "afiliados" && (
         <div className="card-uniko overflow-hidden">
           <GestionAfiliados />
+        </div>
+      )}
+
+      {seccion === "envios" && (
+        <div className="card-uniko overflow-hidden">
+          <GestionEnvios />
         </div>
       )}
 

@@ -33,7 +33,7 @@ const columnas = [
     titulo: "Ayuda",
     enlaces: [
       { label: "Centro de ayuda", to: "/ayuda" as const },
-      { label: "Envíos", to: "/ayuda" as const },
+      { label: "Envíos Unikos", to: "/envios" as const },
       { label: "Pagos", to: "/ayuda" as const },
       { label: "Devoluciones", to: "/ayuda" as const },
       { label: "Seguridad", to: "/ayuda" as const },

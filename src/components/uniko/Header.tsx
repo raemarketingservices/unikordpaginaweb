@@ -25,6 +25,7 @@ const navegacion = [
   { label: "Propiedades", to: "/propiedades" as const },
   { label: "Vehículos", to: "/vehiculos" as const },
   { label: "Afiliados", to: "/afiliados" as const },
+  { label: "Envíos", to: "/envios" as const },
   { label: "Ofertas", to: "/ofertas" as const },
   { label: "Categorías", to: "/categorias" as const },
   { label: "Vender en UNIKO-RD", to: "/vender" as const },
@@ -38,7 +39,8 @@ export function Header() {
   const [consulta, setConsulta] = useState("");
   const [ubicacion, setUbicacion] = useState("Toda RD");
   const irAOrdenes = useCallback(() => void navigate({ to: "/ordenes" }), [navigate]);
-  useAvisosPedidos(session?.user.id ?? null, irAOrdenes);
+  const irAEnvios = useCallback(() => void navigate({ to: "/envios/panel" }), [navigate]);
+  useAvisosPedidos(session?.user.id ?? null, irAOrdenes, irAEnvios);
   const pedidosNuevos = usePedidosNuevos();
   const autenticado = !loading && session;
 
